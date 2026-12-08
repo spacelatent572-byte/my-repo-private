@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8dfe2">
+<title>For Lavi ♥ — A Little Love Letter</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{--rose:#b94f69;--deep:#6f293e;--cream:#fff8f0;--ink:#573542}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;overflow-x:hidden;color:var(--ink);font-family:'DM Sans',sans-serif;background:radial-gradient(circle at 15% 15%,#fff9f0 0 7%,transparent 30%),linear-gradient(135deg,#f7dce2,#f9e9df 48%,#f2d5dc)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.28;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:22px 22px}
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.heart{position:absolute;bottom:-40px;color:#c96f83;opacity:.3;animation:floatUp linear infinite}
+@keyframes floatUp{to{transform:translateY(-115vh) rotate(35deg);opacity:0}}
+main{position:relative;z-index:1;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:50px 18px 70px}
+.intro{text-align:center;max-width:760px;margin:0 auto 26px}
+.kicker{letter-spacing:.22em;text-transform:uppercase;font-size:.7rem;font-weight:700;color:#a45b6c}
+h1{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,7vw,5rem);line-height:1.05;margin:12px 0;color:#7b3049}
+h1 span{color:#c65f78}
+.subtitle{font-family:'Caveat',cursive;font-size:clamp(1.35rem,3vw,2rem);color:#875264;margin:10px 0 0}
+.scene{width:min(100%,980px);min-height:690px;position:relative;display:flex;align-items:center;justify-content:center}
+.polaroids{position:fixed;inset:0;pointer-events:none;z-index:1}
+.polaroid{position:absolute;width:clamp(125px,19vw,205px);padding:9px 9px 30px;background:#fffdf8;box-shadow:0 12px 30px #71384a2b;border-radius:3px;transition:transform .4s}
+.polaroid img{width:100%;height:clamp(130px,19vw,205px);object-fit:cover;display:block}
+.polaroid:after{content:"♥";position:absolute;bottom:6px;left:0;right:0;text-align:center;color:#c56d7e;font-size:15px}
+.p1{left:2%;top:5%;transform:rotate(-11deg)}.p2{right:3%;top:7%;transform:rotate(9deg)}
+.p3{left:1%;top:42%;transform:rotate(7deg)}.p4{right:1%;top:43%;transform:rotate(-8deg)}
+.p5{left:18%;bottom:2%;transform:rotate(8deg)}.p6{right:18%;bottom:1%;transform:rotate(-7deg)}
+.envelope-wrap{position:relative;z-index:3;width:min(520px,90vw);margin-top:10px;filter:drop-shadow(0 22px 25px #7e3d4b30)}
+.envelope{height:330px;position:relative;cursor:default}
+.env-back{position:absolute;inset:0;background:#e9a9b5;border-radius:10px}
+.letter-preview{position:absolute;left:8%;right:8%;bottom:8px;height:88%;background:#fffaf1;border-radius:5px;transition:transform 1s cubic-bezier(.2,.8,.2,1);display:flex;align-items:flex-start;justify-content:center;padding:28px 20px;text-align:center}
+.letter-preview .preview-text{font-family:'Caveat',cursive;font-size:1.7rem;color:#8c435a}
+.env-front{position:absolute;inset:0;background:#eeb8bf;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);border-radius:10px}
+.env-flap{position:absolute;inset:0;background:#f4cbd0;clip-path:polygon(0 0,100% 0,50% 59%);transform-origin:top;transition:transform .8s ease;z-index:4;border-radius:10px 10px 0 0}
+.stamp{position:absolute;z-index:6;right:9%;top:17%;width:76px;height:76px;border:2px dashed #a9576c;border-radius:8px;background:#fff6e8;display:grid;place-items:center;cursor:pointer;transform:rotate(5deg);box-shadow:0 4px 8px #7d344522;transition:transform .25s,opacity .3s}
+.stamp:hover{transform:rotate(0) scale(1.08)}
+.sunflower{font-size:43px;line-height:1;filter:drop-shadow(0 2px 1px #b77b34)}
+.stamp small{position:absolute;bottom:2px;font-size:8px;letter-spacing:.12em;color:#8d5260;font-weight:700}
+.tap-hint{position:absolute;z-index:7;right:0;top:-34px;font-size:.78rem;color:#87495c;background:#fff8f0c9;padding:7px 12px;border-radius:30px;animation:bob 1.8s infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.open-btn{display:block;margin:22px auto 0;border:0;border-radius:30px;padding:13px 24px;background:#a84662;color:white;font:600 .9rem 'DM Sans';box-shadow:0 8px 18px #9d4c6338;cursor:pointer}
+.open-btn:hover{background:#87364f;transform:translateY(-2px)}
+.envelope-wrap.open .env-flap{transform:rotateX(180deg);z-index:1}
+.envelope-wrap.open .letter-preview{transform:translateY(-125px);z-index:5}
+.envelope-wrap.open .stamp{opacity:0;pointer-events:none}
+.letter-panel{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:22px;background:#3b1e2d78;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+.letter-panel.show{opacity:1;visibility:visible}
+.paper{position:relative;width:min(720px,94vw);max-height:88vh;overflow:auto;padding:clamp(26px,6vw,58px);border-radius:5px;background:linear-gradient(#fffaf0ed,#fffaf0ed),url('photos/lavi-memory-4.webp') center/cover;box-shadow:0 25px 80px #170a1280;transform:translateY(70px) scale(.96);transition:transform .75s cubic-bezier(.2,.8,.2,1);border:1px solid #e8d4b9}
+.letter-panel.show .paper{transform:translateY(0) scale(1)}
+.paper:before{content:"";position:absolute;inset:12px;border:1px solid #d9b9a6;pointer-events:none}
+.paper-content{position:relative;z-index:1}
+.to{font-family:'Caveat',cursive;font-size:2rem;color:#9c4961;margin:0 0 12px}
+.poem{font-family:'Caveat',cursive;font-size:clamp(1.35rem,3.5vw,1.85rem);line-height:1.42;color:#603749;white-space:pre-line;text-align:center}
+.poem p{margin:0 0 12px}
+.sign{font-family:'Caveat',cursive;text-align:right;font-size:1.8rem;color:#a44862;margin-top:18px}
+.close{position:sticky;top:0;float:right;z-index:4;border:0;background:#f4dce0;color:#7d3048;border-radius:50%;width:36px;height:36px;font-size:20px;cursor:pointer}
+.footer-note{font-family:'Caveat',cursive;text-align:center;font-size:1.2rem;color:#8d5260;margin-top:24px}
+@media(max-width:650px){
+ main{padding-top:32px}.scene{min-height:660px}.polaroid{width:clamp(105px,29vw,145px);padding:6px 6px 23px}.polaroid img{height:clamp(110px,29vw,145px)}
+ .p1{left:0;top:2%}.p2{right:0;top:3%}.p3{left:0;top:43%}.p4{right:0;top:44%}.p5{left:3%;bottom:1%}.p6{right:3%;bottom:1%}
+ .envelope-wrap{margin-top:0}.envelope{height:260px}.stamp{width:66px;height:66px}.sunflower{font-size:36px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="hearts" id="hearts"></div>
+<main>
+  <div>
+    <header class="intro">
+      <div class="kicker">a little something, made with love</div>
+      <h1>For my <span>Lavi</span> ♥</h1>
+      <p class="subtitle">A few memories, a thousand feelings, and one letter from me to you.</p>
+    </header>
+    <section class="scene" aria-label="Our memories and a love letter">
+      <div class="polaroids" aria-label="Our photo memories">
+        <figure class="polaroid p1"><img src="photos/lavi-memory-1.webp" alt="A sweet memory"></figure>
+        <figure class="polaroid p2"><img src="photos/lavi-memory-2.webp" alt="A sweet memory"></figure>
+        <figure class="polaroid p3"><img src="photos/lavi-memory-3.webp" alt="A moment together"></figure>
+        <figure class="polaroid p4"><img src="photos/lavi-memory-4.webp" alt="A moment together"></figure>
+        <figure class="polaroid p5"><img src="photos/lavi-memory-5.webp" alt="A moment together"></figure>
+        <figure class="polaroid p6"><img src="photos/lavi-memory-6.webp" alt="A moment together"></figure>
+      </div>
+      <div class="envelope-wrap" id="envelope">
+        <div class="tap-hint">Psst… tap the sunflower 🌻</div>
+        <div class="envelope">
+          <div class="env-back"></div>
+          <div class="letter-preview"><div class="preview-text">Lavi,<br>this little letter is holding<br>a piece of my heart…</div></div>
+          <div class="env-flap"></div>
+          <div class="env-front"></div>
+          <button class="stamp" id="stamp" aria-label="Open the love letter">
+            <span class="sunflower">🌻</span><small>FOR YOU</small>
+          </button>
+        </div>
+        <button class="open-btn" id="openButton">Open your letter 💌</button>
+      </div>
+    </section>
+    <div class="footer-note">Even from far away, you feel like home. ♥</div>
+  </div>
+</main>
+
+<section class="letter-panel" id="letterPanel" role="dialog" aria-modal="true" aria-label="A letter for Lavi">
+  <article class="paper">
+    <button class="close" id="closeLetter" aria-label="Close letter">×</button>
+    <div class="paper-content">
+      <p class="to">Meri Lavi, ♥</p>
+      <div class="poem">
+<p>Pata hai tumhe tum acchi lagti ho
+jab hasti ho apne muh pe hath rakhke</p>
+<p>Acchi lagti ho jab sharma ke aakhein upar
+karti ho</p>
+<p>Geele khule baal haathin se jhatakti ho
+Acchi lagti ho</p>
+<p>Jab Malkin banke hukum chalati ho
+Jab khudse mujhe baby bulati ho
+Jab haste haste mujhe manati ho</p>
+<p>Acchi lagti ho</p>
+<p>Tumhari aadat ho chuki hai mujhe
+Tumhari saadgi pasand hai meri
+Wo laal t-shirt aur shorts me ghoomti rehti ho</p>
+<p>Acchi lagti ho</p>
+<p>Pyar ho gaya hai tumse
+Itna ho jayega pata hi na tha
+Ab tum hi ho mere ghar se dur mera ghar
+Mera sukoon ho meri Khushi ho tum</p>
+<p>Hasti raha karo
+Hasti acchi lagti ho</p>
+      </div>
+      <div class="sign">Hamesha tumhara… ♥</div>
+    </div>
+  </article>
+</section>
+<script>
+const envelope=document.getElementById('envelope');
+const panel=document.getElementById('letterPanel');
+function openLetter(){
+  envelope.classList.add('open');
+  setTimeout(()=>panel.classList.add('show'),520);
+}
+function closeLetter(){
+  panel.classList.remove('show');
+  setTimeout(()=>envelope.classList.remove('open'),500);
+}
+document.getElementById('stamp').addEventListener('click',openLetter);
+document.getElementById('openButton').addEventListener('click',openLetter);
+document.getElementById('closeLetter').addEventListener('click',closeLetter);
+panel.addEventListener('click',e=>{if(e.target===panel)closeLetter()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('show'))closeLetter()});
+const hearts=document.getElementById('hearts');
+for(let i=0;i<18;i++){
+ const h=document.createElement('span');h.className='heart';h.textContent=['♥','♡','✦'][i%3];
+ h.style.left=(Math.random()*100)+'%';h.style.animationDuration=(9+Math.random()*12)+'s';
+ h.style.animationDelay=(-Math.random()*18)+'s';h.style.fontSize=(12+Math.random()*20)+'px';hearts.appendChild(h);
+}
+</script>
+</body>
+</html>
